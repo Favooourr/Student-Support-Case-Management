@@ -1,0 +1,209 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Admin\Documents\Student-Support-Case-Management
+plugins: platformdirs-4.14.9, cov-7.1.0
+collecting ... collected 17 items
+
+tests/test_security.py::test_unauthenticated_access PASSED               [  5%]
+tests/test_security.py::test_valid_login PASSED                          [ 11%]
+tests/test_security.py::test_invalid_password PASSED                     [ 17%]
+tests/test_security.py::test_csrf_protection PASSED                      [ 23%]
+tests/test_security.py::test_administrator_role_restriction PASSED       [ 29%]
+tests/test_security.py::test_student_cannot_access_audit PASSED          [ 35%]
+tests/test_security.py::test_security_headers PASSED                     [ 41%]
+tests/test_security.py::test_foreign_key_enforcement PASSED              [ 47%]
+tests/test_security.py::test_password_hashing PASSED                     [ 52%]
+tests/test_security.py::test_encryption PASSED                           [ 58%]
+tests/test_security.py::test_student_case_ownership PASSED               [ 64%]
+tests/test_security.py::test_confidential_note_isolation PASSED          [ 70%]
+tests/test_security.py::test_staff_assignment_restriction PASSED         [ 76%]
+tests/test_security.py::test_case_creation_encrypted PASSED              [ 82%]
+tests/test_security.py::test_authentication_audit PASSED                 [ 88%]
+tests/test_security.py::test_login_rate_limit PASSED                     [ 94%]
+tests/test_security.py::test_case_retention_and_deletion PASSED          [100%]C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A7C31F0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A7C36A0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A7C35B0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A9E6E30>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A9E7010>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A9E71F0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09AA854E0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09AA856C0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09AA858A0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8EAB60>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A7C2200>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A7C24D0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A7C26B0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8E8220>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8E85E0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8E98A0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8EB100>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8EB1F0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8EBD30>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8EB880>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A9E4E50>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A9E5990>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A9E5B70>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A9E5D50>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09AA84E50>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09AA84400>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09AA84A90>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09AA875B0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09AA87790>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09AA87970>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09ABE47C0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09ABE49A0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09ABE4B80>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8E88B0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8E95D0>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\AppData\Local\Python\pythoncore-3.14-64\Lib\collections\__init__.py:455: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8E8040>
+  result = tuple_new(cls, iterable)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A72A5C0>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A72AE30>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A728220>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A9E57B0>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A9E5030>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Lib\site-packages\_pytest\unraisableexception.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A9E63E0>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+
+============================== warnings summary ===============================
+tests/test_security.py::test_staff_assignment_restriction
+  C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\pysqlite.py:714: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8E8B80>
+    def on_connect(self) -> Callable[[DBAPIConnection], None]:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_staff_assignment_restriction
+  C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\pysqlite.py:714: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8E8D60>
+    def on_connect(self) -> Callable[[DBAPIConnection], None]:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_staff_assignment_restriction
+  C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\pysqlite.py:714: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8E8F40>
+    def on_connect(self) -> Callable[[DBAPIConnection], None]:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_staff_assignment_restriction
+  C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\pysqlite.py:714: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8EAA70>
+    def on_connect(self) -> Callable[[DBAPIConnection], None]:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_staff_assignment_restriction
+  C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\pysqlite.py:714: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A8EB6A0>
+    def on_connect(self) -> Callable[[DBAPIConnection], None]:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/test_security.py::test_staff_assignment_restriction
+  C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Lib\site-packages\sqlalchemy\dialects\sqlite\pysqlite.py:714: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x000001E09A9E4130>
+    def on_connect(self) -> Callable[[DBAPIConnection], None]:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.8-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+app\__init__.py                  99     22    78%   27, 30, 62-63, 66, 69, 76-77, 83-112, 130, 162, 189
+app\config.py                    15      0   100%
+app\extensions.py                25      0   100%
+app\models.py                    62      0   100%
+app\routes\admin.py             207    142    31%   29-107, 119-173, 186-273, 294, 299, 302, 309-317, 321-329, 334, 385, 399-406, 433-442
+app\routes\auth.py               40     10    75%   24, 34-35, 38-39, 74-85
+app\routes\dashboard.py          16      0   100%
+app\routes\staff.py              65     41    37%   30-39, 60-156
+app\routes\student.py            55     18    67%   43-44, 47-51, 112-145
+app\services\audit.py            16      5    69%   51-59
+app\services\permissions.py      15      1    93%   18
+app\services\security.py         20      0   100%
+-----------------------------------------------------------
+TOTAL                           635    239    62%
+======================= 17 passed, 6 warnings in 12.57s =======================
