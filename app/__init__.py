@@ -7,8 +7,8 @@ from flask import Flask, session, redirect, url_for, abort
 from flask_login import login_required, current_user
 from cryptography.fernet import Fernet
 
-from .extensions import db, login_manager, csrf
-
+from .extensions import db, login_manager, csrf, limiter
+from flask import request, render_template
 
 def create_app(test_config=None):
     """Create and configure the Flask application."""
@@ -36,7 +36,7 @@ def create_app(test_config=None):
     db.init_app(app)
     login_manager.init_app(app)
     csrf.init_app(app)
-
+    limiter.init_app(app)
     from .models import User
     from .routes.auth import auth
 
@@ -51,7 +51,7 @@ def create_app(test_config=None):
 
     app.register_blueprint(student)    
     from .routes.staff import staff
-    
+
     app.register_blueprint(staff)
     @login_manager.user_loader
     def load_user(user_id):
@@ -130,5 +130,78 @@ def create_app(test_config=None):
             abort(403)
 
         return redirect(url_for(endpoint))
+
+    @app.after_request
+    def apply_security_headers(response):
+        """Apply defence-in-depth browser protections."""
+
+        response.headers["X-Content-Type-Options"] = "nosniff"
+
+        response.headers["X-Frame-Options"] = "DENY"
+
+        response.headers["Referrer-Policy"] = "no-referrer"
+
+        response.headers["Permissions-Policy"] = (
+            "camera=(), microphone=(), geolocation=()"
+        )
+
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; "
+            "script-src 'self'; "
+            "style-src 'self'; "
+            "img-src 'self' data:; "
+            "object-src 'none'; "
+            "base-uri 'self'; "
+            "form-action 'self'; "
+            "frame-ancestors 'none'"
+        )
+
+        response.headers["Cache-Control"] = "no-store"
+
+        if request.is_secure:
+            response.headers["Strict-Transport-Security"] = (
+                "max-age=31536000"
+            )
+
+        return response
+
+    @app.errorhandler(400)
+    @app.errorhandler(403)
+    @app.errorhandler(404)
+    @app.errorhandler(413)
+    @app.errorhandler(429)
+    @app.errorhandler(500)
+    @app.errorhandler(503)
+    def handle_error(error):
+        """Return safe error messages without internal details."""
+
+        messages = {
+            400: "Invalid or expired request. Please try again.",
+            403: "You do not have permission to access this resource.",
+            404: "The requested resource could not be found.",
+            413: "The submitted request is too large.",
+            429: "Too many requests. Please try again shortly.",
+            500: "An unexpected error occurred.",
+            503: "The service is temporarily unavailable."
+        }
+
+        if error.code == 500:
+            db.session.rollback()
+
+        response = error.get_response()
+
+        response.set_data(
+            render_template(
+                "error.html",
+                code=error.code,
+                message=messages.get(
+                    error.code,
+                    "Unable to complete the request."
+                )
+            )
+        )
+
+        return response
+
 
     return app

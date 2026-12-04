@@ -8,7 +8,7 @@ from flask_login import (
     login_required, current_user
 )
 
-from app.extensions import db
+from app.extensions import db, limiter 
 from app.models import User
 from app.services.security import verify_password
 
@@ -16,6 +16,7 @@ auth = Blueprint("auth", __name__)
 
 
 @auth.route("/login", methods=["GET", "POST"])
+@limiter.limit("5 per minute", methods=["POST"])
 def login():
     """Authenticate an existing user."""
 
