@@ -90,6 +90,11 @@
                 <td>{{ account.role }}</td>
                 <td>
                     {{ "Active" if account.is_active else "Inactive" }}
+                    {% if account.role != "Administrator" %}
+    <a href="{{ url_for('admin.edit_user', user_id=account.id) }}">
+        Edit Account
+    </a>
+{% endif %}
                 </td>
             </tr>
             {% endfor %}

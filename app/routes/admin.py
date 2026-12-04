@@ -7,7 +7,13 @@ from sqlalchemy.exc import IntegrityError
 from email_validator import validate_email, EmailNotValidError
 
 from app.extensions import db
-from app.models import User, SupportCase
+from app.models import (
+    User, SupportCase, CaseResponse,
+    InternalNote, AuditEvent, utc_now
+)
+from datetime import timedelta, timezone
+from flask_login import current_user
+from sqlalchemy.exc import SQLAlchemyError
 from flask import abort
 from app.services.permissions import role_required
 from app.services.security import hash_password
@@ -150,4 +156,232 @@ def cases():
         "admin_cases.html",
         cases=records,
         staff_members=staff_members
+    )
+
+
+
+@admin.route("/users/<int:user_id>/edit", methods=["GET", "POST"])
+@role_required("Administrator")
+def edit_user(user_id):
+    """Update authorised student and staff accounts."""
+
+    account = db.session.get(User, user_id)
+
+    if account is None:
+        abort(404)
+
+    if account.role not in ("Student", "Staff"):
+        abort(403)
+
+    if request.method == "POST":
+
+        full_name = request.form.get("full_name", "").strip()
+        student_id = request.form.get("student_id", "").strip()
+        course = request.form.get("course", "").strip()
+        active = request.form.get("active", "")
+
+        if not 1 <= len(full_name) <= 120:
+            flash("Invalid full name.", "error")
+            return redirect(url_for("admin.edit_user", user_id=user_id))
+
+        if active not in ("yes", "no"):
+            abort(400)
+
+        if account.role == "Student":
+            if not 1 <= len(student_id) <= 30:
+                flash("Invalid student ID.", "error")
+                return redirect(url_for("admin.edit_user", user_id=user_id))
+
+            if not 1 <= len(course) <= 150:
+                flash("Invalid course.", "error")
+                return redirect(url_for("admin.edit_user", user_id=user_id))
+
+        if account.role == "Staff" and active == "no":
+
+            assigned_case = db.session.scalar(
+                db.select(SupportCase).where(
+                    SupportCase.assigned_staff_id == account.id,
+                    SupportCase.status != "Closed",
+                    SupportCase.is_archived.is_(False)
+                ).limit(1)
+            )
+
+            if assigned_case:
+                flash("Reassign open cases before deactivation.", "error")
+                return redirect(url_for("admin.edit_user", user_id=user_id))
+
+        account.full_name = full_name
+
+        if account.role == "Student":
+            account.student_id = student_id
+            account.course = course
+
+        new_status = active == "yes"
+
+        if account.is_active != new_status:
+            account.session_version += 1
+
+        account.is_active = new_status
+
+        try:
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            flash("Student ID already exists.", "error")
+            return redirect(url_for("admin.edit_user", user_id=user_id))
+
+        flash("Account updated successfully.", "success")
+        return redirect(url_for("admin.users"))
+
+    return render_template(
+        "edit_user.html",
+        account=account
+    )
+
+
+
+RETENTION_DAYS = 30
+
+
+@admin.route("/case-lifecycle", methods=["GET", "POST"])
+@role_required("Administrator")
+def case_lifecycle():
+    """Manage closed and archived support records."""
+
+    if request.method == "POST":
+
+        case_id = request.form.get("case_id", type=int)
+        action = request.form.get("action", "")
+
+        if case_id is None:
+            abort(400)
+
+        case = db.session.get(SupportCase, case_id)
+
+        if case is None:
+            abort(404)
+
+        if case.status != "Closed":
+            abort(403)
+
+        reference = case.reference
+        now = utc_now()
+
+        if action == "archive":
+
+            if case.is_archived:
+                abort(400)
+
+            case.is_archived = True
+            case.archived_at = now
+            case.updated_at = now
+
+            event_action = "CASE_ARCHIVED"
+            message = "Case archived successfully."
+
+        elif action == "restore":
+
+            if not case.is_archived:
+                abort(400)
+
+            case.is_archived = False
+            case.archived_at = None
+            case.updated_at = now
+
+            event_action = "CASE_RESTORED"
+            message = "Case restored successfully."
+
+        elif action == "delete":
+
+            if not case.is_archived or not case.archived_at:
+                abort(403)
+
+            archived_at = case.archived_at
+
+            if archived_at.tzinfo is None:
+                archived_at = archived_at.replace(
+                    tzinfo=timezone.utc
+                )
+
+            if now - archived_at < timedelta(
+                days=RETENTION_DAYS
+            ):
+                flash(
+                    "The retention period has not ended.",
+                    "error"
+                )
+                return redirect(
+                    url_for("admin.case_lifecycle")
+                )
+
+            confirmation = request.form.get(
+                "confirmation", ""
+            ).strip()
+
+            if confirmation != reference:
+                flash(
+                    "Case reference confirmation is incorrect.",
+                    "error"
+                )
+                return redirect(
+                    url_for("admin.case_lifecycle")
+                )
+
+            db.session.execute(
+                db.delete(InternalNote).where(
+                    InternalNote.case_id == case.id
+                )
+            )
+
+            db.session.execute(
+                db.delete(CaseResponse).where(
+                    CaseResponse.case_id == case.id
+                )
+            )
+
+            db.session.delete(case)
+
+            event_action = "CASE_DELETED"
+            message = "Case deleted successfully."
+
+        else:
+            abort(400)
+
+        event = AuditEvent(
+            actor_id=current_user.id,
+            action=event_action,
+            resource_type="SupportCase",
+            resource_id=reference,
+            outcome="Success"
+        )
+
+        db.session.add(event)
+
+        try:
+            db.session.commit()
+        except SQLAlchemyError:
+            db.session.rollback()
+
+            flash(
+                "Operation could not be completed.",
+                "error"
+            )
+            return redirect(
+                url_for("admin.case_lifecycle")
+            )
+
+        flash(message, "success")
+
+        return redirect(url_for("admin.case_lifecycle"))
+
+    records = db.session.scalars(
+        db.select(SupportCase)
+        .where(SupportCase.status == "Closed")
+        .order_by(SupportCase.updated_at.desc())
+    ).all()
+
+    return render_template(
+        "case_lifecycle.html",
+        cases=records,
+        retention_days=RETENTION_DAYS
     )
