@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Support Case Details</title>
+</head>
+<body>
+
+    <h1>Support Case Details</h1>
+
+    <a href="{{ url_for('staff.cases') }}">
+        Back to Assigned Cases
+    </a>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p role="alert">{{ message }}</p>
+    {% endfor %}
+
+    <p><strong>Reference:</strong> {{ case.reference }}</p>
+    <p><strong>Category:</strong> {{ case.category }}</p>
+    <p><strong>Status:</strong> {{ case.status }}</p>
+
+    <h2>Student Support Request</h2>
+
+    <p>{{ description }}</p>
+
+    {% if case.status != "Closed" %}
+
+    <h2>Update Case Status</h2>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <input type="hidden" name="action"
+               value="update_status">
+
+        <label for="status">New status</label>
+
+        <select id="status" name="status" required>
+            {% for status in transitions %}
+                <option value="{{ status }}">
+                    {{ status }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Update Status</button>
+
+    </form>
+
+    <h2>Add Confidential Staff Note</h2>
+
+    <p>Internal notes are not visible to students.</p>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <input type="hidden" name="action"
+               value="add_note">
+
+        <label for="note">Internal note</label>
+
+        <p>
+            <textarea id="note" name="note"
+                      rows="5" cols="50"
+                      maxlength="3000" required></textarea>
+        </p>
+
+        <button type="submit">Save Note</button>
+
+    </form>
+
+    {% endif %}
+
+
+    <h2>Case Communications</h2>
+
+    {% for message in messages %}
+
+        <article>
+            <strong>{{ message.author }}</strong>
+            <p>{{ message.content }}</p>
+            <small>{{ message.created_at }}</small>
+        </article>
+
+        <hr>
+
+    {% else %}
+
+        <p>No messages recorded.</p>
+
+    {% endfor %}
+
+    {% if case.status in ["In Progress", "Awaiting Student"] %}
+
+    <h2>Send Message to Student</h2>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <input type="hidden" name="action"
+               value="send_message">
+
+        <label for="message">Message to student</label>
+
+        <p>
+            <textarea id="message"
+                      name="message"
+                      rows="5"
+                      cols="50"
+                      maxlength="3000"
+                      required></textarea>
+        </p>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+    {% endif %}
+
+
+    <h2>Confidential Staff Notes</h2>
+
+    {% for note in notes %}
+
+        <article>
+            <p>{{ note.content }}</p>
+            <small>{{ note.created_at }}</small>
+        </article>
+
+        <hr>
+
+    {% else %}
+
+        <p>No internal notes recorded.</p>
+
+    {% endfor %}
+
+</body>
+</html>

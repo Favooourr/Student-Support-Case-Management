@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | Student Support</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Support Portal</h1>
+
+        <form method="POST"
+              action="{{ url_for('auth.logout') }}">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit">Sign out</button>
+        </form>
+    </header>
+
+    <main>
+        <h2>{{ title }}</h2>
+
+        <p>Welcome, {{ user.full_name }}</p>
+        <p>Account role: {{ user.role }}</p>
+
+        {% if user.role == "Student" %}
+
+            <h3>My Support Requests</h3>
+            <a href="{{ url_for('student.cases') }}">
+    Submit and View Support Requests
+</a>
+            <p>Submit and monitor your support requests.</p>
+
+        {% elif user.role == "Staff" %}
+
+            <h3>Assigned Cases</h3>
+            <a href="{{ url_for('staff.cases') }}">
+    Manage Assigned Cases
+</a>
+            <p>Manage your assigned support cases.</p>
+
+        {% elif user.role == "Administrator" %}
+
+            <h3>System Management</h3>
+            <a href="{{ url_for('admin.users') }}">
+    Manage User Accounts
+</a>
+<p>
+    <a href="{{ url_for('admin.cases') }}">
+        Manage Support Cases
+    </a>
+</p>
+            <p>Manage users, cases and audit records.</p>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

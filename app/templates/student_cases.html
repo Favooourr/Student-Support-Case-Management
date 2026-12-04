@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>My Support Requests</title>
+</head>
+
+<body>
+
+    <h1>My Support Requests</h1>
+
+    <a href="{{ url_for('dashboard.student') }}">
+        Back to Dashboard
+    </a>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p role="alert">{{ message }}</p>
+    {% endfor %}
+
+    <h2>Submit a Support Request</h2>
+
+    <form method="POST"
+          action="{{ url_for('student.cases') }}">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <p>
+            <label for="category">Support category</label>
+
+            <select id="category" name="category" required>
+                <option value="">Select a category</option>
+
+                {% for category in categories %}
+                    <option value="{{ category }}">
+                        {{ category }}
+                    </option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label for="description">Describe your request</label>
+        </p>
+
+        <textarea id="description"
+                  name="description"
+                  rows="6"
+                  cols="50"
+                  minlength="10"
+                  maxlength="3000"
+                  required></textarea>
+
+        <p>
+            <button type="submit">Submit Request</button>
+        </p>
+
+    </form>
+
+    <h2>My Existing Requests</h2>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th scope="col">Reference</th>
+                <th scope="col">Category</th>
+                <th scope="col">Status</th>
+                <th scope="col">Submitted</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for case in cases %}
+            <tr>
+                <td>
+    <a href="{{ url_for('student.case_detail', case_id=case.id) }}">
+        {{ case.reference }}
+    </a>
+</td>
+                <td>{{ case.category }}</td>
+                <td>{{ case.status }}</td>
+                <td>{{ case.created_at.strftime('%d %b %Y') }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">
+                    No support requests submitted.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

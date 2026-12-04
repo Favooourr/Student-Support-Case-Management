@@ -1,0 +1,69 @@
+
+from flask import (
+    Blueprint, render_template, request,
+    redirect, url_for, flash, session
+)
+from flask_login import (
+    login_user, logout_user,
+    login_required, current_user
+)
+
+from app.extensions import db
+from app.models import User
+from app.services.security import verify_password
+
+auth = Blueprint("auth", __name__)
+
+
+@auth.route("/login", methods=["GET", "POST"])
+def login():
+    """Authenticate an existing user."""
+
+    if current_user.is_authenticated:
+        return redirect(url_for("index"))
+
+    if request.method == "POST":
+        email = request.form.get(
+            "email", ""
+        ).strip().lower()
+
+        password = request.form.get("password", "")
+
+        if not email or not password:
+            flash("Please enter your credentials.", "error")
+            return render_template("login.html"), 400
+
+        if len(email) > 254 or len(password) > 128:
+            flash("Invalid email or password.", "error")
+            return render_template("login.html"), 400
+
+        user = db.session.scalar(
+            db.select(User).where(User.email == email)
+        )
+
+        if (
+            user
+            and user.is_active
+            and verify_password(user.password_hash, password)
+        ):
+            session.clear()
+            login_user(user)
+            session.permanent = True
+            session["session_version"] = user.session_version
+
+            return redirect(url_for("index"))
+
+        flash("Invalid email or password.", "error")
+
+    return render_template("login.html")
+
+
+@auth.post("/logout")
+@login_required
+def logout():
+    """Terminate the authenticated session."""
+
+    logout_user()
+    session.clear()
+
+    return redirect(url_for("auth.login"))

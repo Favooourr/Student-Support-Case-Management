@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Assigned Support Cases</title>
+</head>
+<body>
+
+    <h1>Assigned Support Cases</h1>
+
+    <a href="{{ url_for('dashboard.staff') }}">
+        Back to Dashboard
+    </a>
+
+    <h2>My Assigned Cases</h2>
+
+    <table border="1" cellpadding="8">
+
+        <thead>
+            <tr>
+                <th scope="col">Reference</th>
+                <th scope="col">Category</th>
+                <th scope="col">Status</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for case in cases %}
+            <tr>
+                <td>{{ case.reference }}</td>
+                <td>{{ case.category }}</td>
+                <td>{{ case.status }}</td>
+                <td>
+                    <a href="{{ url_for('staff.case_detail', case_id=case.id) }}">
+                        View Case
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No assigned cases.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</body>
+</html>

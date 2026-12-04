@@ -119,3 +119,75 @@ class SupportCase(db.Model):
             name="valid_case_status"
         ),
     )
+
+
+
+class CaseResponse(db.Model):
+    """Stores encrypted case communications."""
+
+    __bind_key__ = "cases"
+    __tablename__ = "case_responses"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    case_id = db.Column(
+        db.Integer,
+        db.ForeignKey("support_cases.id"),
+        nullable=False,
+        index=True
+    )
+
+    author_id = db.Column(db.Integer, nullable=False)
+    content_encrypted = db.Column(db.Text, nullable=False)
+
+    created_at = db.Column(
+        db.DateTime, default=utc_now, nullable=False
+    )
+
+
+class InternalNote(db.Model):
+    """Stores confidential staff-only notes."""
+
+    __bind_key__ = "cases"
+    __tablename__ = "internal_notes"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    case_id = db.Column(
+        db.Integer,
+        db.ForeignKey("support_cases.id"),
+        nullable=False,
+        index=True
+    )
+
+    staff_id = db.Column(db.Integer, nullable=False)
+    content_encrypted = db.Column(db.Text, nullable=False)
+
+    created_at = db.Column(
+        db.DateTime, default=utc_now, nullable=False
+    )
+
+
+class AuditEvent(db.Model):
+    """Records security and operational activities."""
+
+    __bind_key__ = "audit"
+    __tablename__ = "audit_events"
+
+    id = db.Column(db.Integer, primary_key=True)
+    actor_id = db.Column(db.Integer)
+    action = db.Column(db.String(100), nullable=False)
+    resource_type = db.Column(db.String(50), nullable=False)
+    resource_id = db.Column(db.String(100))
+    outcome = db.Column(db.String(20), nullable=False)
+
+    created_at = db.Column(
+        db.DateTime, default=utc_now, nullable=False
+    )
+
+    __table_args__ = (
+        db.CheckConstraint(
+            "outcome IN ('Success', 'Failure')",
+            name="valid_audit_outcome"
+        ),
+    )
