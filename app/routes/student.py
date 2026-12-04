@@ -1,4 +1,4 @@
-
+from app.services.audit import record_event
 from uuid import uuid4
 
 from flask import (
@@ -58,8 +58,18 @@ def cases():
             status="New"
         )
 
+       
         db.session.add(support_case)
+
+        record_event(
+            action="CASE_CREATED",
+            resource_type="SupportCase",
+            actor_id=current_user.id,
+            resource_id=support_case.reference
+        )
+
         db.session.commit()
+
 
         flash("Support request submitted successfully.", "success")
 
@@ -120,6 +130,13 @@ def case_detail(case_id):
 
         case.status = "In Progress"
         case.updated_at = utc_now()
+
+        record_event(
+            action="STUDENT_RESPONSE_ADDED",
+            resource_type="SupportCase",
+            actor_id=current_user.id,
+            resource_id=case.reference
+        )
 
         db.session.commit()
 

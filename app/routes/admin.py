@@ -1,4 +1,4 @@
-
+from app.services.audit import record_event
 from flask import (
     Blueprint, render_template, request,
     redirect, url_for, flash
@@ -79,8 +79,19 @@ def users():
         )
 
         try:
+          
             db.session.add(user)
+            db.session.flush()
+
+            record_event(
+                action="USER_CREATED",
+                resource_type="User",
+                actor_id=current_user.id,
+                resource_id=user.id
+            )
+
             db.session.commit()
+
         except IntegrityError:
             db.session.rollback()
             flash("Email or student ID already exists.", "error")
@@ -133,6 +144,13 @@ def cases():
             return redirect(url_for("admin.cases"))
 
         support_case.assigned_staff_id = staff_member.id
+
+        record_event(
+            action="CASE_ASSIGNED",
+            resource_type="SupportCase",
+            actor_id=current_user.id,
+            resource_id=support_case.reference
+        )
 
         db.session.commit()
 
@@ -216,15 +234,34 @@ def edit_user(user_id):
             account.student_id = student_id
             account.course = course
 
+        
         new_status = active == "yes"
+        status_changed = account.is_active != new_status
 
-        if account.is_active != new_status:
+        if status_changed:
             account.session_version += 1
 
         account.is_active = new_status
 
+        action = "USER_UPDATED"
+
+        if status_changed:
+            action = (
+                "USER_REACTIVATED"
+                if new_status
+                else "USER_DEACTIVATED"
+            )
+
         try:
+            record_event(
+                action=action,
+                resource_type="User",
+                actor_id=current_user.id,
+                resource_id=account.id
+            )
+
             db.session.commit()
+
         except IntegrityError:
             db.session.rollback()
             flash("Student ID already exists.", "error")
@@ -384,4 +421,25 @@ def case_lifecycle():
         "case_lifecycle.html",
         cases=records,
         retention_days=RETENTION_DAYS
+    )
+
+
+
+@admin.get("/audit")
+@role_required("Administrator")
+def audit_logs():
+    """Display recent audit events to administrators."""
+
+    events = db.session.scalars(
+        db.select(AuditEvent)
+        .order_by(
+            AuditEvent.created_at.desc(),
+            AuditEvent.id.desc()
+        )
+        .limit(100)
+    ).all()
+
+    return render_template(
+        "audit_logs.html",
+        events=events
     )

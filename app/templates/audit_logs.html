@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Security Audit Logs</title>
+</head>
+
+<body>
+
+    <h1>Security Audit Logs</h1>
+
+    <a href="{{ url_for('dashboard.admin') }}">
+        Back to Dashboard
+    </a>
+
+    <p>
+        Review recent security and operational activities.
+        Audit records cannot be edited through this interface.
+    </p>
+
+    <h2>Recent Audit Events</h2>
+
+    <p>Displaying up to 100 recent events.</p>
+
+    <table border="1" cellpadding="8">
+
+        <thead>
+            <tr>
+                <th scope="col">Event ID</th>
+                <th scope="col">Timestamp (UTC)</th>
+                <th scope="col">Actor ID</th>
+                <th scope="col">Action</th>
+                <th scope="col">Resource</th>
+                <th scope="col">Resource ID</th>
+                <th scope="col">Outcome</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for event in events %}
+
+            <tr>
+                <td>{{ event.id }}</td>
+                <td>
+                    {{ event.created_at.strftime('%d %b %Y %H:%M:%S') }}
+                </td>
+                <td>
+                    {{ event.actor_id if event.actor_id is not none else "Unknown" }}
+                </td>
+                <td>{{ event.action }}</td>
+                <td>{{ event.resource_type }}</td>
+                <td>{{ event.resource_id or "-" }}</td>
+                <td>{{ event.outcome }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="7">No audit events recorded.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</body>
+</html>

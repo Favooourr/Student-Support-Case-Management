@@ -1,4 +1,4 @@
-
+from app.services.audit import record_auth_event
 from flask import (
     Blueprint, render_template, request,
     redirect, url_for, flash, session
@@ -50,9 +50,16 @@ def login():
             login_user(user)
             session.permanent = True
             session["session_version"] = user.session_version
+            record_auth_event(
+                "LOGIN_ACCEPTED",
+                actor_id=user.id
+            )
 
             return redirect(url_for("index"))
-
+        record_auth_event(
+            "LOGIN_FAILED",
+            outcome="Failure"
+        )
         flash("Invalid email or password.", "error")
 
     return render_template("login.html")
@@ -61,9 +68,17 @@ def login():
 @auth.post("/logout")
 @login_required
 def logout():
-    """Terminate the authenticated session."""
+    """Terminate the session and record the event."""
+
+    actor_id = current_user.id
 
     logout_user()
     session.clear()
+
+    record_auth_event(
+        "LOGOUT",
+        actor_id=actor_id,
+        required=False
+    )
 
     return redirect(url_for("auth.login"))

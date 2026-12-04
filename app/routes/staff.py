@@ -1,4 +1,4 @@
-
+from app.services.audit import record_event
 from flask import (
     Blueprint, render_template, request,
     redirect, url_for, flash, abort
@@ -134,9 +134,22 @@ def case_detail(case_id):
 
             flash("Message sent successfully.", "success")
 
+       
         else:
             abort(400)
 
+        audit_actions = {
+            "update_status": "CASE_STATUS_UPDATED",
+            "add_note": "INTERNAL_NOTE_ADDED",
+            "send_message": "STAFF_MESSAGE_SENT"
+        }
+
+        record_event(
+            action=audit_actions[action],
+            resource_type="SupportCase",
+            actor_id=current_user.id,
+            resource_id=case.reference
+        )
 
         db.session.commit()
 
