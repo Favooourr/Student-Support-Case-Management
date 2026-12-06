@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Case Management | Student Support</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+
+<body>
+
+    <h1>Support Case Management</h1>
+
+    <a href="{{ url_for('dashboard.admin') }}">
+        Back to Dashboard
+    </a>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p role="alert">{{ message }}</p>
+    {% endfor %}
+
+    <h2>Support Requests</h2>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th scope="col">Reference</th>
+                <th scope="col">Category</th>
+                <th scope="col">Status</th>
+                <th scope="col">Assigned Staff</th>
+                <th scope="col">Allocate Case</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for case in cases %}
+            <tr>
+                <td>{{ case.reference }}</td>
+                <td>{{ case.category }}</td>
+                <td>{{ case.status }}</td>
+
+                <td>
+                    {% if case.assigned_staff_id %}
+                        {% for staff in staff_members %}
+                            {% if staff.id == case.assigned_staff_id %}
+                                {{ staff.full_name }}
+                            {% endif %}
+                        {% endfor %}
+                    {% else %}
+                        Unassigned
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if case.status != "Closed" %}
+                    <form method="POST"
+                          action="{{ url_for('admin.cases') }}">
+
+                        <input type="hidden" name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <input type="hidden" name="case_id"
+                               value="{{ case.id }}">
+
+                        <select name="staff_id"
+                                aria-label="Select support staff"
+                                required>
+
+                            <option value="">Select staff</option>
+
+                            {% for staff in staff_members %}
+                                <option value="{{ staff.id }}">
+                                    {{ staff.full_name }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                        <button type="submit">Assign</button>
+
+                    </form>
+                    {% else %}
+                        Case closed
+                    {% endif %}
+                </td>
+
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">No support cases available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

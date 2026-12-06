@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Project security exclusions
+.venv/
+.env
+.env.*
+!.env.example
+instance/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/

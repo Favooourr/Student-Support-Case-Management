@@ -1,0 +1,53 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\Documents\Student-Support-Case-Management\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Admin\Documents\Student-Support-Case-Management
+plugins: platformdirs-4.14.9, cov-7.1.0
+collecting ... collected 25 items
+
+tests/test_security.py::test_unauthenticated_access PASSED               [  4%]
+tests/test_security.py::test_valid_login PASSED                          [  8%]
+tests/test_security.py::test_invalid_password PASSED                     [ 12%]
+tests/test_security.py::test_csrf_protection PASSED                      [ 16%]
+tests/test_security.py::test_administrator_role_restriction PASSED       [ 20%]
+tests/test_security.py::test_student_cannot_access_audit PASSED          [ 24%]
+tests/test_security.py::test_security_headers PASSED                     [ 28%]
+tests/test_security.py::test_foreign_key_enforcement PASSED              [ 32%]
+tests/test_security.py::test_password_hashing PASSED                     [ 36%]
+tests/test_security.py::test_encryption PASSED                           [ 40%]
+tests/test_security.py::test_student_case_ownership PASSED               [ 44%]
+tests/test_security.py::test_confidential_note_isolation PASSED          [ 48%]
+tests/test_security.py::test_staff_assignment_restriction PASSED         [ 52%]
+tests/test_security.py::test_case_creation_encrypted PASSED              [ 56%]
+tests/test_security.py::test_authentication_audit PASSED                 [ 60%]
+tests/test_security.py::test_login_rate_limit PASSED                     [ 64%]
+tests/test_security.py::test_case_retention_and_deletion PASSED          [ 68%]
+tests/test_security.py::test_admin_user_creation PASSED                  [ 72%]
+tests/test_security.py::test_admin_account_deactivation PASSED           [ 76%]
+tests/test_security.py::test_admin_case_assignment PASSED                [ 80%]
+tests/test_security.py::test_complete_case_communication PASSED          [ 84%]
+tests/test_security.py::test_archive_and_restore PASSED                  [ 88%]
+tests/test_security.py::test_staff_status_update PASSED                  [ 92%]
+tests/test_security.py::test_staff_add_confidential_note PASSED          [ 96%]
+tests/test_security.py::test_invalid_status_transition PASSED            [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.8-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+app\__init__.py                  99     21    79%   27, 30, 62-63, 69, 76-77, 83-112, 130, 162, 189
+app\config.py                    15      0   100%
+app\extensions.py                25      0   100%
+app\models.py                    62      0   100%
+app\routes\admin.py             207     56    73%   38-39, 42-43, 51-53, 56-57, 60-66, 95-98, 125-126, 132, 135-136, 143-144, 189, 192, 202-203, 206, 210-211, 214-215, 219-229, 265-268, 294, 299, 302, 310, 322, 334, 385, 399-406, 433-442
+app\routes\auth.py               40     10    75%   24, 34-35, 38-39, 74-85
+app\routes\dashboard.py          16      0   100%
+app\routes\staff.py              65     10    85%   30-39, 61, 81, 90-91, 112, 119-120, 139
+app\routes\student.py            55      7    87%   43-44, 47-51, 113, 118-119
+app\services\audit.py            16      5    69%   51-59
+app\services\permissions.py      15      1    93%   18
+app\services\security.py         20      0   100%
+-----------------------------------------------------------
+TOTAL                           635    110    83%
+============================= 25 passed in 30.43s =============================

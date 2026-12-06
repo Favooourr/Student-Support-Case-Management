@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>User Management | Student Support</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+
+    <h1>User Management</h1>
+
+    <a href="{{ url_for('dashboard.admin') }}">
+        Back to Dashboard
+    </a>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p role="alert">{{ message }}</p>
+    {% endfor %}
+
+    <h2>Create User Account</h2>
+
+    <form method="POST" action="{{ url_for('admin.users') }}">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <p>
+            <label for="full_name">Full name</label>
+            <input id="full_name" name="full_name"
+                   maxlength="120" required>
+        </p>
+
+        <p>
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email"
+                   maxlength="254" required>
+        </p>
+
+        <p>
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                   name="password" minlength="12"
+                   maxlength="128" autocomplete="new-password"
+                   required>
+        </p>
+
+        <p>
+            <label for="role">Account role</label>
+            <select id="role" name="role" required>
+                <option value="Student">Student</option>
+                <option value="Staff">Staff</option>
+            </select>
+        </p>
+
+        <p>
+            <label for="student_id">Student ID (students only)</label>
+            <input id="student_id" name="student_id"
+                   maxlength="30">
+        </p>
+
+        <p>
+            <label for="course">Course (students only)</label>
+            <input id="course" name="course"
+                   maxlength="150">
+        </p>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+    <h2>Registered Users</h2>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Role</th>
+                <th scope="col">Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for account in accounts %}
+            <tr>
+                <td>{{ account.full_name }}</td>
+                <td>{{ account.email }}</td>
+                <td>{{ account.role }}</td>
+                <td>
+                    {{ "Active" if account.is_active else "Inactive" }}
+                    {% if account.role != "Administrator" %}
+    <a href="{{ url_for('admin.edit_user', user_id=account.id) }}">
+        Edit Account
+    </a>
+{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

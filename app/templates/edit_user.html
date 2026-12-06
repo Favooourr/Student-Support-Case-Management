@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Edit User Account</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+
+<body>
+
+    <h1>Edit User Account</h1>
+
+    <a href="{{ url_for('admin.users') }}">
+        Back to User Management
+    </a>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p role="alert">{{ message }}</p>
+    {% endfor %}
+
+    <p>Email: {{ account.email }}</p>
+    <p>Role: {{ account.role }}</p>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <p>
+            <label for="full_name">Full name</label>
+            <input id="full_name" name="full_name"
+                   value="{{ account.full_name }}"
+                   maxlength="120" required>
+        </p>
+
+        {% if account.role == "Student" %}
+
+        <p>
+            <label for="student_id">Student ID</label>
+            <input id="student_id" name="student_id"
+                   value="{{ account.student_id }}"
+                   maxlength="30" required>
+        </p>
+
+        <p>
+            <label for="course">Course</label>
+            <input id="course" name="course"
+                   value="{{ account.course }}"
+                   maxlength="150" required>
+        </p>
+
+        {% endif %}
+
+        <p>
+            <label for="active">Account status</label>
+
+            <select id="active" name="active">
+                <option value="yes"
+                    {% if account.is_active %}selected{% endif %}>
+                    Active
+                </option>
+
+                <option value="no"
+                    {% if not account.is_active %}selected{% endif %}>
+                    Inactive
+                </option>
+            </select>
+        </p>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+</body>
+</html>

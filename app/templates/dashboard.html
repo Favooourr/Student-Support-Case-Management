@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }} | Student Support Portal</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Support Portal</h1>
+
+        <form method="POST"
+              action="{{ url_for('auth.logout') }}">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit">Sign Out</button>
+
+        </form>
+    </header>
+
+    <main>
+
+        <span class="role-label">{{ user.role }}</span>
+
+        <h2>{{ title }}</h2>
+
+        <p>Welcome, {{ user.full_name }}.</p>
+
+        <p>
+            Manage your support activities through
+            your secure workspace.
+        </p>
+
+        <section class="dashboard-grid">
+
+            {% if user.role == "Student" %}
+
+            <article class="dashboard-card">
+
+                <h3>My Support Requests</h3>
+
+                <p>
+                    Submit a new request, monitor
+                    case progress and communicate
+                    with your support team.
+                </p>
+
+                <a class="button"
+                   href="{{ url_for('student.cases') }}">
+                    View My Requests
+                </a>
+
+            </article>
+
+            {% elif user.role == "Staff" %}
+
+            <article class="dashboard-card">
+
+                <h3>Assigned Cases</h3>
+
+                <p>
+                    Review assigned support requests,
+                    communicate with students and
+                    manage confidential case notes.
+                </p>
+
+                <a class="button"
+                   href="{{ url_for('staff.cases') }}">
+                    Manage Assigned Cases
+                </a>
+
+            </article>
+
+            {% elif user.role == "Administrator" %}
+
+            <article class="dashboard-card">
+
+                <h3>User Management</h3>
+
+                <p>
+                    Create, update and manage
+                    student and staff accounts.
+                </p>
+
+                <a class="button"
+                   href="{{ url_for('admin.users') }}">
+                    Manage Users
+                </a>
+
+            </article>
+
+            <article class="dashboard-card">
+
+                <h3>Support Cases</h3>
+
+                <p>
+                    Allocate support requests
+                    to authorised staff members.
+                </p>
+
+                <a class="button"
+                   href="{{ url_for('admin.cases') }}">
+                    Manage Cases
+                </a>
+
+            </article>
+
+            <article class="dashboard-card">
+
+                <h3>Case Lifecycle</h3>
+
+                <p>
+                    Archive, restore and manage
+                    eligible closed support cases.
+                </p>
+
+                <a class="button"
+                   href="{{ url_for('admin.case_lifecycle') }}">
+                    Manage Records
+                </a>
+
+            </article>
+
+            <article class="dashboard-card">
+
+                <h3>Security Audit</h3>
+
+                <p>
+                    Review authentication and
+                    operational activity records.
+                </p>
+
+                <a class="button"
+                   href="{{ url_for('admin.audit_logs') }}">
+                    View Audit Logs
+                </a>
+
+            </article>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        Student Support Case Management System
+        | Academic Prototype | COM7033
+    </footer>
+
+</body>
+</html>

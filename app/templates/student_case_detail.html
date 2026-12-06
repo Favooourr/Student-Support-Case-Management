@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>My Support Case</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+
+<body>
+
+    <h1>My Support Case</h1>
+
+    <a href="{{ url_for('student.cases') }}">
+        Back to My Requests
+    </a>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p role="alert">{{ message }}</p>
+    {% endfor %}
+
+    <p><strong>Reference:</strong> {{ case.reference }}</p>
+    <p><strong>Category:</strong> {{ case.category }}</p>
+    <p><strong>Status:</strong> {{ case.status }}</p>
+
+    <h2>Original Support Request</h2>
+
+    <p>{{ description }}</p>
+
+    <h2>Case Communications</h2>
+
+    {% for message in messages %}
+
+        <article>
+            <strong>{{ message.author }}</strong>
+            <p>{{ message.content }}</p>
+            <small>{{ message.created_at }}</small>
+        </article>
+
+        <hr>
+
+    {% else %}
+
+        <p>No messages recorded.</p>
+
+    {% endfor %}
+
+    {% if case.status == "Awaiting Student" %}
+
+    <h2>Submit a Response</h2>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label for="response">Your response</label>
+
+        <p>
+            <textarea id="response"
+                      name="response"
+                      rows="5"
+                      cols="50"
+                      maxlength="3000"
+                      required></textarea>
+        </p>
+
+        <button type="submit">Send Response</button>
+
+    </form>
+
+    {% endif %}
+
+</body>
+</html>

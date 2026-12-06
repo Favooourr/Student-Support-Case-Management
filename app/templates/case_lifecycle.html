@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Case Lifecycle Management</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+
+<body>
+
+    <h1>Case Lifecycle Management</h1>
+
+    <a href="{{ url_for('dashboard.admin') }}">
+        Back to Dashboard
+    </a>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p role="alert">{{ message }}</p>
+    {% endfor %}
+
+    <p>
+        Archived cases must be retained for at least
+        {{ retention_days }} days before deletion.
+    </p>
+
+    <h2>Closed and Archived Cases</h2>
+
+    <table border="1" cellpadding="8">
+
+        <thead>
+            <tr>
+                <th scope="col">Reference</th>
+                <th scope="col">Category</th>
+                <th scope="col">Record status</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for case in cases %}
+
+            <tr>
+                <td>{{ case.reference }}</td>
+                <td>{{ case.category }}</td>
+
+                <td>
+                    {{ "Archived" if case.is_archived else "Closed" }}
+                </td>
+
+                <td>
+
+                    <form method="POST">
+
+                        <input type="hidden" name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <input type="hidden" name="case_id"
+                               value="{{ case.id }}">
+
+                        {% if case.is_archived %}
+
+                            <button name="action"
+                                    value="restore"
+                                    type="submit">
+                                Restore Case
+                            </button>
+
+                        {% else %}
+
+                            <button name="action"
+                                    value="archive"
+                                    type="submit">
+                                Archive Case
+                            </button>
+
+                        {% endif %}
+
+                    </form>
+
+                    {% if case.is_archived %}
+
+                    <form method="POST">
+
+                        <input type="hidden" name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <input type="hidden" name="case_id"
+                               value="{{ case.id }}">
+
+                        <p>
+                            <label for="confirmation-{{ case.id }}">
+                                Confirm case reference
+                            </label>
+
+                            <input id="confirmation-{{ case.id }}"
+                                   name="confirmation"
+                                   maxlength="36"
+                                   required>
+                        </p>
+
+                        <button name="action"
+                                value="delete"
+                                type="submit">
+                            Permanently Delete
+                        </button>
+
+                    </form>
+
+                    {% endif %}
+
+                </td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="4">
+                    No closed or archived cases available.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</body>
+</html>
