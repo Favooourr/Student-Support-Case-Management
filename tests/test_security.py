@@ -53,11 +53,24 @@ def app():
         db.session.add_all([administrator, student])
         db.session.commit()
 
-    yield application
+    try:
+        yield application
 
-    with application.app_context():
-        db.session.remove()
-        db.drop_all()
+    finally:
+        with application.app_context():
+            db.session.remove()
+
+            try:
+                db.drop_all()
+
+            finally:
+                db.session.remove()
+
+                for engine in db.engines.values():
+                    engine.dispose()
+
+
+
 
 
 @pytest.fixture
@@ -459,3 +472,270 @@ def test_case_retention_and_deletion(app, client, case_data):
         )
 
         assert event is not None
+
+
+
+def test_admin_user_creation(app, client):
+    login(client, "admin@example.test")
+
+    response = post_form(
+        client,
+        "/admin/users",
+        {
+            "full_name": "Synthetic Staff Member",
+            "email": "newstaff@example.test",
+            "password": TEST_PASSWORD,
+            "role": "Staff"
+        }
+    )
+
+    assert response.status_code == 200
+    assert b"Account created successfully" in response.data
+
+    with app.app_context():
+        user = db.session.scalar(
+            db.select(User).where(
+                User.email == "newstaff@example.test"
+            )
+        )
+
+        assert user is not None
+        assert user.role == "Staff"
+        assert user.password_hash != TEST_PASSWORD
+        assert verify_password(
+            user.password_hash, TEST_PASSWORD
+        )
+
+
+def test_admin_account_deactivation(app, client):
+    student_client = app.test_client()
+
+    login(student_client, "student@example.test")
+    login(client, "admin@example.test")
+
+    with app.app_context():
+        student = db.session.scalar(
+            db.select(User).where(
+                User.email == "student@example.test"
+            )
+        )
+
+        user_id = student.id
+
+    response = post_form(
+        client,
+        f"/admin/users/{user_id}/edit",
+        {
+            "full_name": "Updated Test Student",
+            "student_id": "TEST001",
+            "course": "Updated Course",
+            "active": "no"
+        }
+    )
+
+    assert b"Account updated successfully" in response.data
+
+    protected = student_client.get("/student/dashboard")
+
+    assert protected.status_code == 302
+    assert "/login" in protected.location
+
+    with app.app_context():
+        account = db.session.get(User, user_id)
+
+        assert not account.is_active
+        assert account.course == "Updated Course"
+
+
+def test_admin_case_assignment(app, client, case_data):
+    login(client, "admin@example.test")
+
+    response = post_form(
+        client,
+        "/admin/cases",
+        {
+            "case_id": case_data["second"],
+            "staff_id": case_data["staff"]
+        }
+    )
+
+    assert b"Case assigned successfully" in response.data
+
+    with app.app_context():
+        case = db.session.get(
+            SupportCase, case_data["second"]
+        )
+
+        assert case.assigned_staff_id == case_data["staff"]
+
+
+def test_complete_case_communication(app, client, case_data):
+    staff_client = app.test_client()
+
+    login(staff_client, "staff@example.test")
+    login(client, "student@example.test")
+
+    case_id = case_data["first"]
+
+    staff_path = f"/staff/cases/{case_id}"
+    student_path = f"/student/cases/{case_id}"
+
+    sent = post_form(
+        staff_client,
+        staff_path,
+        {
+            "action": "send_message",
+            "message": "Please provide further information."
+        }
+    )
+
+    assert b"Message sent successfully" in sent.data
+
+    student_view = client.get(student_path)
+
+    assert b"Please provide further information." in student_view.data
+
+    response = post_form(
+        client,
+        student_path,
+        {
+            "response": "Additional synthetic information."
+        }
+    )
+
+    assert b"Response submitted successfully" in response.data
+
+    staff_view = staff_client.get(staff_path)
+
+    assert b"Additional synthetic information." in staff_view.data
+
+    with app.app_context():
+        case = db.session.get(SupportCase, case_id)
+
+        assert case.status == "In Progress"
+
+
+def test_archive_and_restore(app, client, case_data):
+    case_id = case_data["first"]
+
+    with app.app_context():
+        case = db.session.get(SupportCase, case_id)
+
+        case.status = "Closed"
+        case.closed_at = utc_now()
+
+        db.session.commit()
+
+    login(client, "admin@example.test")
+
+    archived = post_form(
+        client,
+        "/admin/case-lifecycle",
+        {
+            "case_id": case_id,
+            "action": "archive"
+        }
+    )
+
+    assert b"Case archived successfully" in archived.data
+
+    with app.app_context():
+        case = db.session.get(SupportCase, case_id)
+
+        assert case.is_archived
+        assert case.archived_at is not None
+
+    restored = post_form(
+        client,
+        "/admin/case-lifecycle",
+        {
+            "case_id": case_id,
+            "action": "restore"
+        }
+    )
+
+    assert b"Case restored successfully" in restored.data
+
+    with app.app_context():
+        case = db.session.get(SupportCase, case_id)
+
+        assert not case.is_archived
+        assert case.archived_at is None
+
+
+
+def test_staff_status_update(app, client, case_data):
+    login(client, "staff@example.test")
+
+    case_id = case_data["first"]
+
+    response = post_form(
+        client,
+        f"/staff/cases/{case_id}",
+        {
+            "action": "update_status",
+            "status": "Awaiting Student"
+        }
+    )
+
+    assert response.status_code == 200
+    assert b"Case status updated successfully" in response.data
+
+    with app.app_context():
+        case = db.session.get(SupportCase, case_id)
+
+        assert case.status == "Awaiting Student"
+
+
+def test_staff_add_confidential_note(app, client, case_data):
+    login(client, "staff@example.test")
+
+    case_id = case_data["first"]
+    content = "Additional synthetic confidential note."
+
+    response = post_form(
+        client,
+        f"/staff/cases/{case_id}",
+        {
+            "action": "add_note",
+            "note": content
+        }
+    )
+
+    assert response.status_code == 200
+    assert b"Confidential note saved" in response.data
+
+    with app.app_context():
+        notes = db.session.scalars(
+            db.select(InternalNote).where(
+                InternalNote.case_id == case_id
+            )
+        ).all()
+
+        assert any(
+            decrypt_text(note.content_encrypted) == content
+            and note.content_encrypted != content
+            for note in notes
+        )
+
+
+def test_invalid_status_transition(app, client, case_data):
+    login(client, "staff@example.test")
+
+    case_id = case_data["first"]
+
+    response = post_form(
+        client,
+        f"/staff/cases/{case_id}",
+        {
+            "action": "update_status",
+            "status": "New"
+        }
+    )
+
+    assert b"Invalid status transition" in response.data
+
+    with app.app_context():
+        case = db.session.get(SupportCase, case_id)
+
+        assert case.status == "In Progress"
