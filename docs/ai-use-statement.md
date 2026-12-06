@@ -32,6 +32,12 @@ The reported automated testing results and security scanning outputs were obtain
 Supporting evidence of generative AI assistance is included within the assessment appendices.
 
 This evidence documents the nature and extent of AI assistance throughout the development process.
+Supporting conversation extracts are provided in
+[Appendix A](appendices/COM7033_AI_Use_Evidence.docx).
+
+The appendix contains selected examples of actual
+generative AI assistance during software development,
+debugging, testing and documentation.
 
 ## 5. Responsibility
 
