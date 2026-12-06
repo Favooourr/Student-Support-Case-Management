@@ -312,3 +312,280 @@ footer {
         transition: none;
     }
 }
+
+
+
+/* ==========================================
+   Final Theme: Burgundy and Champagne
+   ========================================== */
+
+:root {
+    --navy: #501b32;
+    --primary: #762c4a;
+    --primary-dark: #501b32;
+    --background: #f7f1ea;
+    --surface: #fffcf8;
+    --text: #392830;
+    --muted: #64545b;
+    --border: #ddd1c5;
+    --gold: #c6a15b;
+    --gold-dark: #805b25;
+    --champagne: #f1e4cf;
+    --success: #166534;
+    --danger: #b91c1c;
+}
+
+/* Typography and background */
+
+body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #f7f1ea 0%,
+        #ede0d3 100%
+    );
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Main portal heading */
+
+h1 {
+    background: linear-gradient(
+        135deg,
+        #501b32,
+        #762c4a
+    );
+    color: #ffffff;
+    border-bottom: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 28px 30px;
+    font-size: 30px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(80, 27, 50, 0.15);
+}
+
+h2 {
+    color: var(--navy);
+    font-weight: 650;
+    letter-spacing: -0.4px;
+}
+
+h3 {
+    color: var(--navy);
+    font-weight: 650;
+}
+
+/* Main content panels */
+
+main {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 24px rgba(80, 27, 50, 0.07);
+}
+
+/* Role indicator */
+
+.role-label {
+    background: var(--champagne);
+    color: #704c20;
+    border: 1px solid #dbc49e;
+    padding: 6px 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Dashboard cards */
+
+.dashboard-grid {
+    gap: 20px;
+    align-items: stretch;
+}
+
+.dashboard-card {
+    background: #faf5ef;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-left: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    box-shadow: 0 4px 14px rgba(80, 27, 50, 0.06);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(80, 27, 50, 0.12);
+}
+
+.dashboard-card h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: var(--muted);
+    flex-grow: 1;
+}
+
+.dashboard-card .button {
+    margin-top: auto;
+    width: 100%;
+    text-align: center;
+}
+
+/* Buttons and links */
+
+button,
+.button {
+    background: var(--primary);
+    color: #ffffff;
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(80, 27, 50, 0.10);
+}
+
+button:hover,
+.button:hover {
+    background: var(--primary-dark);
+    color: #ffffff;
+}
+
+a {
+    color: var(--primary);
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+/* Forms */
+
+form {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+label {
+    color: var(--navy);
+}
+
+input,
+select,
+textarea {
+    background: #ffffff;
+    color: var(--text);
+    border-color: #b6a397;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    outline: 3px solid var(--gold-dark);
+    outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--gold-dark);
+    outline-offset: 4px;
+}
+
+/* Data tables */
+
+table {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+th {
+    background: var(--navy);
+    color: #ffffff;
+    border-bottom: 3px solid var(--gold);
+}
+
+td {
+    border-color: var(--border);
+}
+
+tbody tr:nth-child(even) {
+    background: #f7efe6;
+}
+
+tbody tr:hover {
+    background: #f1e4cf;
+}
+
+/* Notifications */
+
+[role="alert"] {
+    background: #f1e4cf;
+    color: #501b32;
+    border-left: 4px solid var(--gold-dark);
+}
+
+/* Case messages and confidential notes */
+
+article:not(.dashboard-card) {
+    background: var(--surface);
+    border-color: var(--border);
+    border-left: 4px solid var(--primary);
+}
+
+/* Destructive actions remain clearly distinguished */
+
+button[value="delete"] {
+    background: #b91c1c;
+    border-color: #b91c1c;
+    color: #ffffff;
+}
+
+button[value="delete"]:hover {
+    background: #991b1b;
+    border-color: #991b1b;
+}
+
+/* Footer */
+
+footer {
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.3px;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 23px;
+        padding: 20px;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Respect accessibility motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-card {
+        transition: none;
+    }
+
+    .dashboard-card:hover {
+        transform: none;
+    }
+}
